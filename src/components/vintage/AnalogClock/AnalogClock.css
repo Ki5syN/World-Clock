@@ -1,0 +1,68 @@
+.analog-clock {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  border: 1px solid rgba(75, 48, 55, 0.25);
+  box-shadow: 0 4px 12px rgba(75, 48, 55, 0.08);
+  background-color: #ebe4d3;
+  border-radius: 5px;
+}
+
+.analog-clock__header {
+  margin-top: 10px;
+  font-family: "IBM Plex Sans", sans-serif;
+  font-size: 18px;
+  color: #4b3037;
+}
+
+.analog-clock__face {
+  position: relative;
+  width: 200px;
+  height: 200px;
+}
+
+.analog-clock__dial {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: #ebe4d3;
+
+  mask-image: url("./dial.svg");
+  -webkit-mask-image: url("./dial.svg");
+  mask-size: contain;
+  -webkit-mask-size: contain;
+  mask-repeat: no-repeat;
+  -webkit-mask-repeat: no-repeat;
+  mask-position: center;
+  -webkit-mask-position: center;
+
+  background-color: #4b3037;
+}
+
+.analog-clock__svg {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 71.43%;
+  height: 71.43%;
+  transform: translate(-50.5%, -50%);
+}
+
+.analog-clock__close {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  font-family: "IBM Plex Sans", sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  border: none;
+  background-color: transparent;
+  color: #825d4b;
+}
+
+.analog-clock__close:hover {
+  color: #4b3037;
+}

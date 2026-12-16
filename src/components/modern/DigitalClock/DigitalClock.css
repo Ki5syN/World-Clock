@@ -1,0 +1,68 @@
+.digital-clock {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  padding: 10px 5px;
+
+  background-color: #22252b;
+  border: 1px solid rgba(235, 228, 211, 0.22);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 8px 20px rgba(0, 0, 0, 0.4);
+}
+
+.digital-clock__face {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  width: 150px;
+  height: 200px;
+}
+
+.digital-clock__display {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.digital-clock__header {
+  position: absolute;
+  top: 55%;
+  margin-top: 18px;
+  color: #ffffff;
+  font-family: "IBM Plex Sans", sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: 0.5px;
+}
+
+.digital-clock__close {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  font-family: "IBM Plex Sans", sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  border: none;
+  background-color: transparent;
+  color: #5c9ead;
+
+  &:hover {
+    color: #00ffc2;
+  }
+}
+
+.digital-clock__subdial {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  z-index: 1;
+}

@@ -1,0 +1,24 @@
+.digital-clock__clock-dial {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.clock-dial__tick {
+  fill: #0b1f2c;
+  transition:
+    fill 0.2s ease,
+    filter 0.2s ease;
+}
+
+.clock-dial__tick--passed {
+  fill: #00ffc2;
+}
+
+.clock-dial__tick--current {
+  fill: #80ffe0;
+  filter: drop-shadow(0 0 6px rgba(0, 255, 194, 0.85));
+}

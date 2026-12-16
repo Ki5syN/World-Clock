@@ -1,0 +1,148 @@
+.vintage-form {
+  display: flex;
+  justify-content: center;
+  align-items: baseline;
+  gap: 10px;
+  padding: 25px;
+  min-width: auto;
+  border: 2px solid rgba(75, 48, 55, 0.25);
+  box-shadow: 0 4px 12px rgba(75, 48, 55, 0.08);
+  background-color: #ebe4d3;
+  border-radius: 5px;
+}
+
+.vintage-form__field {
+  width: fit-content;
+  position: relative;
+}
+
+.vintage-form__name,
+.vintage-form__utc,
+.vintage-form__btn {
+  line-height: 1.5;
+  border-radius: 7px;
+  background-color: #f7f4ec;
+  color: #4b3037;
+  border: 1px solid #825d4b;
+}
+.vintage-form__name,
+.vintage-form__utc {
+  width: 100%;
+  min-width: 0;
+}
+
+.vintage-form__btn {
+  font-family: "IBM Plex Sans", sans-serif;
+  color: #f8f5ee;
+  background-color: #6d8b91;
+}
+
+.vintage-form__name:focus,
+.vintage-form__utc:focus,
+.vintage-form__btn:hover {
+  outline: none;
+  border: 1px solid #4b3037;
+  box-shadow: 0 0 0 2px rgba(109, 139, 145, 0.3);
+}
+
+.vintage-form__error {
+  position: absolute;
+  top: calc(100% + 2px);
+  left: 4px;
+  font-family: "IBM Plex Sans", sans-serif;
+  font-weight: 500;
+  font-size: 12px;
+  color: #c93b2b;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  white-space: nowrap;
+  max-width: 100%;
+}
+
+.modern__form {
+  display: flex;
+  justify-content: center;
+  align-items: baseline;
+  gap: 10px;
+  padding: 25px;
+  min-width: auto;
+  background-color: #22252b;
+}
+.modern__form,
+.modern__select,
+.modern__btn {
+  border: 1px solid rgba(235, 228, 211, 0.22);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 8px 20px rgba(0, 0, 0, 0.4);
+}
+
+.modern__select,
+.modern__btn {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 13px;
+  font-weight: 400;
+}
+
+.modern__select,
+.modern__select::picker(select) {
+  appearance: base-select;
+}
+
+.modern__select {
+  min-width: 240px;
+  line-height: 1.5;
+  padding: 5px 10px;
+  transition:
+    border-color 0.5s ease,
+    background-color 0.2s ease,
+    box-shadow 0.2s ease;
+  color: #f4f0e8;
+
+  &::picker-icon {
+    color: #5c9ead;
+    transition: transform 0.2s ease;
+  }
+
+  &:open::picker-icon {
+    transform: rotate(180deg);
+  }
+
+  &:hover {
+    border-color: rgba(235, 228, 211, 0.38);
+    background-color: #181a1f;
+  }
+
+  &:focus {
+    outline: none;
+    border-color: #5c9ead;
+    box-shadow: 0 0 0 2px rgba(92, 158, 173, 0.25);
+  }
+}
+
+.modern__option {
+  padding: 1px 10px;
+  background-color: #1c1e22;
+  color: #f4e8e8;
+
+  &::checkmark {
+    display: none;
+  }
+
+  &:hover {
+    background-color: #5c9ead;
+    color: #111317;
+  }
+}
+
+.modern__btn {
+  height: 30px;
+  padding: 5px 10px 5px 10px;
+  color: #141518;
+  background-color: #5c9ead;
+
+  &:hover {
+    border-color: rgba(235, 228, 211, 0.38);
+    background-color: #181a1f;
+  }
+}

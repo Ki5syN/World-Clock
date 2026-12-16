@@ -1,0 +1,14 @@
+.vintage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  padding: 20px;
+  background-color: #d3cac0;
+}
+
+.vintage__header {
+  font-family: "IBM Plex Sans", sans-serif;
+  font-weight: 500;
+  color: #4b3037;
+}

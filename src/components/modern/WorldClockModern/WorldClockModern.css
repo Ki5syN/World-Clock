@@ -1,0 +1,14 @@
+.modern {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  padding: 20px;
+  background-color: #141518;
+}
+
+.modern__header {
+  font-family: "JetBrains Mono", sans-serif;
+  font-weight: 500;
+  color: #f4f0e8;
+}

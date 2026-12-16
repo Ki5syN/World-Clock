@@ -1,0 +1,5 @@
+.world-clock__list {
+  display: flex;
+  gap: 7px;
+  flex-wrap: wrap;
+}

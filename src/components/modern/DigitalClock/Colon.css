@@ -1,0 +1,8 @@
+.digital-clock__colon {
+  width: 2px;
+  height: auto;
+  overflow: visible;
+  align-self: center;
+  fill: #ffe600;
+  filter: drop-shadow(0 0 6px rgba(255, 230, 0, 0.45));
+}
