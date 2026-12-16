@@ -1,73 +1,33 @@
-# React + TypeScript + Vite
+# World Clock — Evolution of React Patterns
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Интерактивное веб-приложение мирового времени, созданное как демонстрация эволюции подходов в разработке на React: от классических классовых компонентов с методами жизненного цикла до современных функциональных компонентов и кастомных хуков.
 
-Currently, two official plugins are available:
+## Идея и архитектура проекта
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Приложение разделено на два независимых визуальных и архитектурных режима:
 
-## React Compiler
+1. **Old School: Class Components & Lifecycle (Винтажные аналоговые часы)**
+   - Реализованы на классовых компонентах (`Component`) с ручным управлением состоянием и методами жизненного цикла (`componentDidMount`, `componentDidUpdate`, `componentWillUnmount`).
+   - Расчёт времени выполняется через ручное смещение от UTC (`offset`).
+   - Оптимизированный таймер: вместо ежесекундного опроса вычисляется точное количество миллисекунд до начала следующей минуты (`setTimeout`).
+   - Плавный ход часовой стрелки с учётом прошедших минут и кастомная SVG-графика.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+2. **Modern React: Functional Components & Hooks (Современные цифровые часы)**
+   - Реализованы на функциональных компонентах и хуках (`useState`, `useEffect`).
+   - Работа с часовыми поясами построена через нативный `Intl.DateTimeFormat` (`timeZone`), что автоматически учитывает переход на летнее/зимнее время.
+   - Кастомный семисегментный дисплей собран на чистом SVG с декларативной картой сегментов (`DIGIT_MAP`) и динамической секундной шкалой на 60 делений.
+   - Логика времени (`useTimezoneClock`) и синхронизация с хранилищем (`useLocalStorage<T>`) инкапсулированы в переиспользуемые типизированные хуки.
 
-## Expanding the ESLint configuration
+## Ключевые возможности
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+- Добавление и удаление неограниченного количества городов в обоих режимах.
+- Независимое сохранение пользовательских списков часов в `localStorage` после перезагрузки страницы.
+- Полностью кастомная векторная графика (SVG), стилизованная через CSS-переменные, фильтры свечения (`drop-shadow`) и БЭМ-нейминг.
+- Строгая типизация на TypeScript с использованием дженериков и объединённых типов (Discriminated Unions).
 
-```js
-export default defineConfig([
-  globalIgnores(["dist"]),
-  {
-    files: ["**/*.{ts,tsx}"],
-    extends: [
-      // Other configs...
+## Стек технологий
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ["./tsconfig.node.json", "./tsconfig.app.json"],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-]);
-```
-
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from "eslint-plugin-react-x";
-import reactDom from "eslint-plugin-react-dom";
-
-export default defineConfig([
-  globalIgnores(["dist"]),
-  {
-    files: ["**/*.{ts,tsx}"],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs["recommended-typescript"],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ["./tsconfig.node.json", "./tsconfig.app.json"],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-]);
-```
+- **React** (Class Components + Functional Components & Custom Hooks)
+- **TypeScript** (Generics, Discriminated Unions, Strict Mode)
+- **SVG & CSS3** (BEM, CSS Transitions, `drop-shadow`, Flexbox/Grid)
+- **Vite** / **ESLint** / **Prettier**
